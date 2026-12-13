@@ -92,7 +92,7 @@ body[data-t=bank] .card[data-p=bank],body[data-t=sel] .card[data-p=sel],body[dat
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--sf);box-shadow:0 -1px 0 var(--ln);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;z-index:30}
 .tabs button{background:transparent;color:var(--mu);min-height:46px}
 .tabs button.a{background:var(--ac2);color:var(--ac)}
-#fab{display:block;position:fixed;right:16px;left:16px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:29;min-height:48px;box-shadow:0 6px 20px #0004}
+#fab{display:none!important;position:fixed;right:16px;left:16px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:29;min-height:48px;box-shadow:0 6px 20px #0004}
 #fab[hidden]{display:none}
 .list{max-height:360px}.add{grid-template-columns:1fr}
 }
@@ -139,7 +139,6 @@ body[data-t=bank] .card[data-p=bank],body[data-t=sel] .card[data-p=sel],body[dat
    <details><summary>ایموجی‌ها</summary><div class="of"><div><div class="emh">خطوط</div><select id="ep1"></select></div><div><div class="emh">هدر</div><select id="ep2"></select></div></div></details>
    <div class="chat"><div class="bub"><div id="out" data-ph="با انتخاب کالا، پیش‌نمایش اینجا ساخته می‌شود…"></div><div class="tk" id="tk"></div></div></div>
    <div class="acts"><button class="g" id="c0">کپی بدون قیمت</button><button id="c1">کپی با قیمت</button></div>
-   <div class="acts"><button class="g" id="rc">کپی مجدد آخرین پیام (ساعت جدید)</button></div>
    <div id="svl"></div>
   </div>
  </section>
@@ -182,12 +181,10 @@ const ep=e=>e==='none'?'':e+' ';
 const hd=(h,e)=>'*موجودی '+(HN[h]||HN.instant)+'*'+(e==='none'?'':' '+(e||'📦'));
 let LP={},TP=[],SV=[];
 try{LP=JSON.parse(localStorage.getItem('stock_lastprice_v1'))||{};TP=JSON.parse(localStorage.getItem('stock_tpl_v1'))||[];SV=JSON.parse(localStorage.getItem('stock_saved_v1'))||[]}catch(e){}
-if(!Array.isArray(TP))TP=[];if(!Array.isArray(SV))SV=[];
+if(!Array.isArray(TP))TP=[];if(!Array.isArray(SV))SV=[];SV=SV.slice(0,3);
 const fnById=id=>{const p=data.find(x=>x.id===id);return p?fn(p):''};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let LC=null;try{LC=JSON.parse(localStorage.getItem('stock_last_v1'))}catch(e){}
-let LK=1;const rcl=()=>{const b=$('rc');if(b)b.textContent=(LC&&LC.items&&LC.items.length?`کپی مجدد آخرین پیام (${LC.t||''} · ${LC.items.length} کالا)`:'کپی مجدد آخرین پیام (ساعت جدید)')+(LK?'':' ⚠️ ذخیره نشد')};
-const setLC=s=>{s.t=tm();LC=s;LK=0;try{localStorage.setItem('stock_last_v1',JSON.stringify(s));LK=localStorage.getItem('stock_last_v1')?1:0}catch(e){}rcl()};
+const setLC=s=>{s.id=Date.now();s.t=tm();SV=[s,...SV].slice(0,3);put('stock_saved_v1',SV);renderSaved()};
 const lps=(id,v)=>{const n=fnById(id);if(!n)return;if(v)LP[n]=v;else delete LP[n];put('stock_lastprice_v1',LP)};
 const chosen=()=>sel.map(i=>data.find(p=>p.id===i)).filter(Boolean);
 const snap=w=>({f:F,h:H,e:LE,he:HE,bn:BN,bp:BP,items:chosen().map(p=>({n:fn(p),p:w?fp(pr.get(p.id)||''):''}))});
@@ -243,13 +240,11 @@ $('stp').onclick=()=>{if(!sel.length)return toast('ابتدا کالا انتخ�
 $('tpl').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=Number(b.dataset.id),t=TP.find(x=>x.id===id);if(!t)return;
  if(b.dataset.a==='d'){TP=TP.filter(x=>x.id!==id);put('stock_tpl_v1',TP);renderTpl()}
  else{sel=[];pr.clear();t.names.forEach(n=>{const p=data.find(x=>fn(x)===n);if(p){sel.push(p.id);pr.set(p.id,LP[n]||'')}});render();toast('قالب بارگذاری شد')}};
-$('c0').onclick=async()=>{if(!sel.length)return toast('ابتدا کالا انتخاب کن');const s0=snap(0);setLC(s0);await cpy(bt(s0));toast('کپی شد — بدون قیمت')};
+$('c0').onclick=async()=>{if(!sel.length)return toast('ابتدا کالا انتخاب کن');await cpy(bt(snap(0)));toast('کپی شد — بدون قیمت')};
 $('c1').onclick=$('fab').onclick=async()=>{if(!sel.length)return toast('ابتدا کالا انتخاب کن');const s=snap(1),m=s.items.filter(i=>!i.p).length;setLC(s);await cpy(bt(s));toast(m?`کپی شد — ${m} کالا قیمت ندارد`:'کپی شد — با قیمت')};
-function renderSaved(){$('svl').innerHTML=SV.length?'<div class="svh">ذخیره‌شده‌ها</div>'+SV.map(s=>{const hp=s.items.some(i=>i.p);return `<div class="svr"><div class="svi"><b>${hp?'با قیمت':'بدون قیمت'}</b> · ${HN[s.h]||''}<small>${s.items.length} کالا</small></div><button class="s" data-a="c" data-id="${s.id}">کپی</button><button class="g s" data-a="l" data-id="${s.id}">ویرایش</button><button class="d s" data-a="d" data-id="${s.id}">×</button></div>`}).join(''):''}
-$('rc').onclick=async()=>{if(!LC||!LC.items||!LC.items.length)return toast('هنوز پیامی کپی نشده');await cpy(bt(LC));toast('کپی شد — ساعت '+tm())};
-rcl();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function renderSaved(){$('svl').innerHTML=SV.length?'<div class="svh">آخرین پیام‌ها</div>'+SV.map(s=>`<div class="svr"><div class="svi"><b>پیام ${s.t||''}</b><small>${s.items.length} کالا</small></div><button class="s" data-a="l" data-id="${s.id}">بارگذاری</button><button class="d s" data-a="d" data-id="${s.id}">×</button></div>`).join(''):''}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 $('svl').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=Number(b.dataset.id),s=SV.find(x=>x.id===id);if(!s)return;
- if(b.dataset.a==='c'){await cpy(bt(s));toast('کپی شد — ساعت و تاریخ به‌روز')}
  if(b.dataset.a==='d'){SV=SV.filter(x=>x.id!==id);put('stock_saved_v1',SV);renderSaved()}
  if(b.dataset.a==='l'){sel=[];pr.clear();s.items.forEach(i=>{const p=data.find(x=>fn(x)===i.n);if(p){sel.push(p.id);pr.set(p.id,i.p)}});F=s.f;H=s.h;if(s.bn!==undefined){BN=s.bn;BP=s.bp;sbd()}LE=s.e||LE;HE=s.he||'📦';sve();renderEmoji();render();toast('به لیست انتخاب‌شده منتقل شد')}};
 $('ex').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({version:1,date:new Date().toISOString(),data},null,2)],{type:'application/json'}));a.href=u;a.download='stock-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('پشتیبان دانلود شد')};
@@ -258,6 +253,7 @@ $('if').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{const j=JSON.parse(await f.text()),d=Array.isArray(j)?j:j.data;if(!Array.isArray(d)||!d.every(p=>p&&p.id!==undefined&&p.name))throw 0;
  if(!await ask('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){e.target.value='';return}
  data=d.map(p=>{const b=db(p);return{...p,brand:b,name:cn(p.name,b)}});sel=[];pr.clear();save();render();toast('بازیابی شد')}catch(x){toast('فایل معتبر نیست')}e.target.value=''};
+const tick=()=>{out();$('dt').textContent=pd()};setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});addEventListener('focus',tick);
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.body.dataset.t=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('a',x===b));window.scrollTo({top:0})};
 const eff=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 const tIc=()=>{$('th').textContent=eff()==='dark'?'☀️ روشن':'🌙 تیره'};
