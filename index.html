@@ -186,7 +186,8 @@ if(!Array.isArray(TP))TP=[];if(!Array.isArray(SV))SV=[];
 const fnById=id=>{const p=data.find(x=>x.id===id);return p?fn(p):''};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let LC=null;try{LC=JSON.parse(localStorage.getItem('stock_last_v1'))}catch(e){}
-const setLC=s=>{LC=s;put('stock_last_v1',s)};
+let LK=1;const rcl=()=>{const b=$('rc');if(b)b.textContent=(LC&&LC.items&&LC.items.length?`کپی مجدد آخرین پیام (${LC.t||''} · ${LC.items.length} کالا)`:'کپی مجدد آخرین پیام (ساعت جدید)')+(LK?'':' ⚠️ ذخیره نشد')};
+const setLC=s=>{s.t=tm();LC=s;LK=0;try{localStorage.setItem('stock_last_v1',JSON.stringify(s));LK=localStorage.getItem('stock_last_v1')?1:0}catch(e){}rcl()};
 const lps=(id,v)=>{const n=fnById(id);if(!n)return;if(v)LP[n]=v;else delete LP[n];put('stock_lastprice_v1',LP)};
 const chosen=()=>sel.map(i=>data.find(p=>p.id===i)).filter(Boolean);
 const snap=w=>({f:F,h:H,e:LE,he:HE,bn:BN,bp:BP,items:chosen().map(p=>({n:fn(p),p:w?fp(pr.get(p.id)||''):''}))});
@@ -246,6 +247,7 @@ $('c0').onclick=async()=>{if(!sel.length)return toast('ابتدا کالا ان�
 $('c1').onclick=$('fab').onclick=async()=>{if(!sel.length)return toast('ابتدا کالا انتخاب کن');const s=snap(1),m=s.items.filter(i=>!i.p).length;setLC(s);await cpy(bt(s));toast(m?`کپی شد — ${m} کالا قیمت ندارد`:'کپی شد — با قیمت')};
 function renderSaved(){$('svl').innerHTML=SV.length?'<div class="svh">ذخیره‌شده‌ها</div>'+SV.map(s=>{const hp=s.items.some(i=>i.p);return `<div class="svr"><div class="svi"><b>${hp?'با قیمت':'بدون قیمت'}</b> · ${HN[s.h]||''}<small>${s.items.length} کالا</small></div><button class="s" data-a="c" data-id="${s.id}">کپی</button><button class="g s" data-a="l" data-id="${s.id}">ویرایش</button><button class="d s" data-a="d" data-id="${s.id}">×</button></div>`}).join(''):''}
 $('rc').onclick=async()=>{if(!LC||!LC.items||!LC.items.length)return toast('هنوز پیامی کپی نشده');await cpy(bt(LC));toast('کپی شد — ساعت '+tm())};
+rcl();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 $('svl').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=Number(b.dataset.id),s=SV.find(x=>x.id===id);if(!s)return;
  if(b.dataset.a==='c'){await cpy(bt(s));toast('کپی شد — ساعت و تاریخ به‌روز')}
  if(b.dataset.a==='d'){SV=SV.filter(x=>x.id!==id);put('stock_saved_v1',SV);renderSaved()}
