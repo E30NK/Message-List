@@ -51,7 +51,7 @@ input:focus,select:focus{border-color:var(--ac);outline:0}
 .it .ib{width:auto;min-height:30px;padding:2px 9px;font-size:12px}
 .it .ib[data-a=x]{color:var(--dg)}
 .tools{display:flex;gap:6px;margin-top:10px}.tools button{flex:1}
-.add{display:grid;grid-template-columns:1fr 120px auto;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--ln)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 120px auto;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--ln)}
 .sr{display:grid;grid-template-columns:1fr 96px auto;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
 .sr:last-child{border:0}
 .sr input{direction:ltr;text-align:left;min-height:38px;padding:5px 10px;font-weight:800;color:var(--ac)}
@@ -96,21 +96,9 @@ body[data-t=bank] .card[data-p=bank],body[data-t=sel] .card[data-p=sel],body[dat
 #fab[hidden]{display:none}
 .list{max-height:360px}.add{grid-template-columns:1fr}
 }
-.rw{margin-bottom:14px}
-.rwa{display:flex;gap:8px;align-items:center}
-.rtg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;transition:opacity .2s}
-.rti{background:var(--sf2);border-radius:10px;padding:10px 12px;min-width:0}
-.rtn{font-size:12px;color:var(--mu);font-weight:700}
-.rtp{font-size:clamp(16px,2.4vw,21px);font-weight:800;line-height:1.6;overflow-wrap:anywhere}
-.rtp small{font-size:11px;color:var(--mu);font-weight:500}
-.rtc{font-size:11.5px;font-weight:700;color:var(--mu)}
-.rwf{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mu)}
-.rwe{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--sf2);color:var(--dg);font-size:12.5px;font-weight:700}
-.rw.ld .rtg{opacity:.5}
-.rw.ld #rwr::before{content:"";display:inline-block;width:11px;height:11px;margin-inline-end:6px;vertical-align:-1px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:rsp .7s linear infinite}
-@keyframes rsp{to{transform:rotate(360deg)}}
-@media(max-width:980px){.rtg{grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.rw{margin-bottom:14px}.rwa{display:flex;gap:8px;align-items:center}.rtg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.rti{background:var(--sf2);border-radius:10px;padding:10px 12px;min-width:0}.rtn{font-size:12px;color:var(--mu);font-weight:700}.rtp{font-size:clamp(16px,2.4vw,21px);font-weight:800;line-height:1.6}.rtp small{font-size:11px;color:var(--mu);font-weight:500}.rtc{font-size:11.5px;font-weight:700;color:var(--mu)}.rwf{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mu)}.rwe{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--sf2);color:var(--dg);font-size:12.5px;font-weight:700}.rw.ld .rtg{opacity:.5}.rw.ld #rwr:before{content:"";display:inline-block;width:11px;height:11px;margin-inline-end:6px;vertical-align:-1px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:rsp .7s linear infinite}@keyframes rsp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3b5bdb">
@@ -123,10 +111,8 @@ body[data-t=bank] .card[data-p=bank],body[data-t=sel] .card[data-p=sel],body[dat
  <div><h1>لیست موجودی</h1><div class="sub">کالا را انتخاب کن، قیمت بزن، پیام آماده را کپی کن · <span id="dt"></span></div></div>
  <div class="hb"><button class="g s" id="th"></button><button class="g s" id="ex">پشتیبان‌گیری</button><button class="g s" id="im">بازیابی</button><input id="if" type="file" accept=".json" hidden></div>
 </header>
-<section class="card rw" id="rw" aria-live="polite">
- <div class="ch"><h2>نرخ لحظه‌ای ارز</h2><div class="rwa"><span class="badge">تومان</span><button class="g s" id="rwr">↻ به‌روزرسانی</button></div></div>
- <div class="cb"><div class="rtg" id="rwt"></div><div class="rwf"><span id="rwu"></span><span>قیمت فروش</span></div><div class="rwe" id="rwe" role="alert" hidden></div></div>
-</section>
+<section class="card rw" id="rw" aria-live="polite"><div class="ch"><h2>نرخ لحظه‌ای ارز</h2><div class="rwa"><span class="badge">تومان</span><button class="g s" id="rwr">↻ به‌روزرسانی</button></div></div><div class="cb"><div class="rtg" id="rwt"></div><div class="rwf"><span id="rwu"></span><span>قیمت فروش</span></div><div class="rwe" id="rwe" role="alert" hidden></div></div></section>
+
 <div class="grid">
  <section class="card" data-p="bank">
   <div class="ch"><h2>بانک کالاها</h2><span class="badge" id="tc"></span></div>
@@ -135,7 +121,7 @@ body[data-t=bank] .card[data-p=bank],body[data-t=sel] .card[data-p=sel],body[dat
    <div class="chips" id="bc"></div>
    <div class="list" id="pl"></div>
    <div class="tools"><button class="g s" id="sa">انتخاب همه‌ی نتایج</button><button class="g s" id="sn">لغو انتخاب نتایج</button></div>
-   <div class="add"><input id="nn" class="ltr" type="text" placeholder="نام / مدل" autocomplete="off"><select id="nb"></select><button id="ad">افزودن</button></div>
+   <div class="add"><input id="nn" class="ltr" type="text" placeholder="نام / مدل" autocomplete="off"><input id="nkind" type="text" placeholder="نوع کالا (مثلاً سرخ‌کن)"><input id="nbfa" type="text" placeholder="نام فارسی برند (مثلاً نینجا)"><select id="nb"></select><button id="ad">افزودن</button></div>
    <input id="nbn" class="ltr" type="text" placeholder="نام برند جدید" hidden style="margin-top:8px">
   </div>
  </section>
@@ -152,9 +138,10 @@ body[data-t=bank] .card[data-p=bank],body[data-t=sel] .card[data-p=sel],body[dat
   <div class="ch"><h2>پیام آماده</h2></div>
   <div class="cb">
    <div class="sg"><button data-h="instant">لحظه‌ای</button><button data-h="morning">صبح</button><button data-h="evening">عصر</button></div>
+   <div class="sg"><button data-lang="en">نام انگلیسی</button><button data-lang="fa">نام فارسی + مدل</button></div>
    <div class="sg"><button data-f="emoji">ایموجی</button><button data-f="plain">ساده</button><button data-f="dash">خط تیره</button></div>
-   <div class="sg"><button data-bd="n">بولد نام کالا</button><button data-bd="p">بولد قیمت</button></div>
    <div class="sg"><button data-rt="1">نرخ ارز در پیام</button></div>
+   <div class="sg"><button data-bd="n">بولد نام کالا</button><button data-bd="p">بولد قیمت</button></div>
    <details><summary>ایموجی‌ها</summary><div class="of"><div><div class="emh">خطوط</div><select id="ep1"></select></div><div><div class="emh">هدر</div><select id="ep2"></select></div></div></details>
    <div class="chat"><div class="bub"><div id="out" data-ph="با انتخاب کالا، پیش‌نمایش اینجا ساخته می‌شود…"></div><div class="tk" id="tk"></div></div></div>
    <div class="acts"><button class="g" id="c0">کپی بدون قیمت</button><button id="c1">کپی با قیمت</button></div>
@@ -165,7 +152,7 @@ body[data-t=bank] .card[data-p=bank],body[data-t=sel] .card[data-p=sel],body[dat
 </div>
 <button id="fab" hidden></button>
 <nav class="tabs"><button data-t="bank" class="a">بانک</button><button data-t="sel" id="tb2">انتخاب‌شده</button><button data-t="out">پیام</button></nav>
-<div class="mb" id="em"><div class="md"><h3>ویرایش کالا</h3><input id="en" class="ltr" type="text"><select id="eb"></select><input id="ebn" class="ltr" type="text" placeholder="نام برند جدید" hidden><div class="mact"><button class="g" id="ec">انصراف</button><button id="es">ذخیره</button></div></div></div>
+<div class="mb" id="em"><div class="md"><h3>ویرایش کالا</h3><input id="en" class="ltr" type="text"><input id="ekind" type="text" placeholder="نوع کالا (مثلاً سرخ‌کن)"><input id="ebfa" type="text" placeholder="نام فارسی برند (مثلاً نینجا)"><select id="eb"></select><input id="ebn" class="ltr" type="text" placeholder="نام برند جدید" hidden><div class="mact"><button class="g" id="ec">انصراف</button><button id="es">ذخیره</button></div></div></div>
 <div class="mb" id="cm"><div class="md"><h3>مطمئنی؟</h3><p id="cmt"></p><div class="mact"><button class="g" id="cmc">انصراف</button><button id="cmo">تأیید</button></div></div></div>
 <div class="toast" id="ts" role="status"></div>
 <script>
@@ -173,6 +160,8 @@ const KEY='stock_list_manager_v1',BR=['PANASONIC','TEFAL','LG','PHILIPS','BLACK+
 INIT=[{id:1,name:'DST7011',brand:'PHILIPS'},{id:2,name:'DST5040',brand:'PHILIPS'},{id:3,name:'DST5010',brand:'PHILIPS'},{id:4,name:'DST7060',brand:'PHILIPS'},{id:5,name:'QT2028',brand:'TEFAL'}];
 const $=i=>document.getElementById(i);
 let sel=[],pr=new Map(),eid=null,tt,BF='',H='instant',F='emoji',cr,BN=0,BP=0;
+let LANG='en';try{LANG=localStorage.getItem('stock_output_lang_v1')==='fa'?'fa':'en'}catch(e){}
+const displayName=(name,type,brandFa='')=>{if(LANG!=='fa')return name;const model=nt(brandFa)?name.replace(/^\S+\s+/, ''):name;return [nt(type),nt(brandFa),model].filter(Boolean).join(' ')};
 try{const z=JSON.parse(localStorage.getItem('stock_bold_v1'));if(z){BN=+!!z.n;BP=+!!z.p}}catch(e){}
 const sbd=()=>{try{localStorage.setItem('stock_bold_v1',JSON.stringify({n:BN,p:BP}))}catch(e){}};
 const ld=d=>String(d??'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
@@ -183,7 +172,7 @@ const cn=(n,b)=>{n=nt(n);return b&&n.toUpperCase().startsWith(b)?n.slice(b.lengt
 const fn=p=>{const b=db(p);return b?b+' '+cn(p.name,b):nt(p.name)};
 const fp=v=>{v=ld(v).replace(/[٬،,\s]/g,'');return /^\d+$/.test(v)?Number(v).toLocaleString('en-US'):v};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))return s.map(p=>{const b=db(p);return{...p,brand:b,name:cn(p.name,b)}})}catch(e){}return INIT.map(p=>({...p}))}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))return s.map(p=>{const b=db(p);return{...p,brand:b,name:cn(p.name,b),type:nt(p.type||''),brandFa:nt(p.brandFa||'')}})}catch(e){}return INIT.map(p=>({...p}))}
 try{(JSON.parse(localStorage.getItem('stock_brands_v1'))||[]).forEach(b=>{if(!BR.includes(b))BR.push(b)})}catch(e){}
 let data=load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
@@ -206,47 +195,37 @@ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const setLC=s=>{s.id=Date.now();s.t=tm();SV=[s,...SV].slice(0,3);put('stock_saved_v1',SV);renderSaved()};
 const lps=(id,v)=>{const n=fnById(id);if(!n)return;if(v)LP[n]=v;else delete LP[n];put('stock_lastprice_v1',LP)};
 const chosen=()=>sel.map(i=>data.find(p=>p.id===i)).filter(Boolean);
-const snap=w=>({f:F,h:H,e:LE,he:HE,bn:BN,bp:BP,rt:w&&RON&&RT?RT.v:null,items:chosen().map(p=>({n:fn(p),p:w?fp(pr.get(p.id)||''):''}))});
-/* ---- نرخ ارز: currency-rate-proxy (Worker) → {timestamp, data:{usd:{sell,buy}}} ---- */
-const RU='https://currency-rate-proxy.niksirat-ehsan.workers.dev/currencies',CUR=[['usd','دلار','💵'],['eur','یورو','💶'],['aed','درهم','🇦🇪'],['try','لیر','🇹🇷']];
+const snap=w=>({f:F,h:H,e:LE,he:HE,bn:BN,bp:BP,lang:LANG,rt:w&&RON&&RT?RT.v:null,items:chosen().map(p=>({n:fn(p),type:nt(p.type||''),brandFa:nt(p.brandFa||''),p:w?fp(pr.get(p.id)||''):''}))});
+function bt(s){const L=s.items.map(i=>{const name=displayName(i.n,i.type,i.brandFa),nm=s.bn?'*'+name+'*':name,price=i.p?(s.bp?'*'+i.p+'*':i.p):'';const first=s.f==='emoji'?ep(s.e||'📦')+nm:s.f==='dash'?'- '+nm:nm;if(!price)return first;return s.lang==='fa'?first+'\n   '+(s.f==='dash'?'- ':'')+price:first+' - '+price});return hd(s.h,s.he)+'\n📅 '+pd()+'\n🕒 '+tm()+'\n\n'+L.join('\n')+(s.rt&&Object.keys(s.rt).length?'\n\n'+rb(s):'')}
+/* نرخ ارز: فقط دلار و درهم؛ Worker اولویت دارد و Nerkhara منبع جایگزین است. */
+const RU='https://currency-rate-proxy.niksirat-ehsan.workers.dev/currencies',CUR=[['usd','دلار','💵'],['aed','درهم','🇦🇪']];
 let RON=0,RT=null,RL=0,RE='';try{RON=+!!JSON.parse(localStorage.getItem('stock_rates_on_v1'));RT=JSON.parse(localStorage.getItem('stock_rates_v3'))}catch(e){}
-const rnum=x=>{if(typeof x==='number')return isFinite(x)?x:0;if(typeof x==='string'){const n=Number(ld(x).replace(/[,٬،\s]/g,''));return isFinite(n)?n:0}return 0};
+const rnum=x=>{if(typeof x==='number')return isFinite(x)?x:0;if(typeof x==='string'){const n=Number(ld(x).replace(/[,٬،\\s]/g,''));return isFinite(n)?n:0}return 0};
 const FA=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}),FD=(()=>{try{return new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',dateStyle:'medium',timeStyle:'short',hourCycle:'h23'})}catch(e){return new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'})}})();
-function rb(s){return CUR.filter(([c])=>s.rt[c]).map(([c,n,e])=>{const v=fp(String(Math.round(s.rt[c].s))),t=n+': '+(s.bp?'*'+v+'*':v)+' تومان';return s.f==='emoji'?e+' '+t:s.f==='dash'?'- '+t:t}).join('\n')}
-function rw(){if(!$('rw'))return;$('rw').classList.toggle('ld',!!RL);
- $('rwt').innerHTML=CUR.map(([c,n,e])=>{const r=RT&&RT.v&&RT.v[c];return `<div class="rti"><div class="rtn">${e} ${n}</div><div class="rtp">${r?FA.format(r.s):'—'}<small> تومان</small></div><div class="rtc">${r&&r.b?'خرید: '+FA.format(r.b):'&nbsp;'}</div></div>`}).join('');
- $('rwu').textContent=RL?'در حال دریافت نرخ…':RT?'آخرین به‌روزرسانی: '+FD.format(new Date(RT.u||RT.t)):'هنوز نرخی دریافت نشده';
- $('rwe').textContent=RE?RE+(RT?' — آخرین نرخ معتبر نمایش داده می‌شود.':''):'';$('rwe').hidden=!RE;
- $('rwr').disabled=!!RL;$('rwr').lastChild.textContent=RL?'در حال دریافت…':'↻ به‌روزرسانی'}
-const RS=[
- [RU,j=>{if(!j||typeof j.data!=='object'||!j.data)return;const v={};CUR.forEach(([c])=>{const i=j.data[c],sl=i&&rnum(i.sell);if(sl>0)v[c]={s:sl,b:rnum(i.buy)}});return{v,u:Date.parse(j.timestamp)}}],
- ['https://nerkhara.com/api/v1/latest.json',j=>{if(!j||!Array.isArray(j.items))return;const v={};let u=0;CUR.forEach(([c])=>{const i=j.items.find(x=>x&&x.id===c);if(i&&i.unit==='IRT'&&rnum(i.price)>0){v[c]={s:rnum(i.price),b:0};const t=Date.parse(i.updated_utc+'Z');if(t>u)u=t}});return{v,u}}]];
-async function getRates(manual){if(RL)return;RL=1;RE='';rw();const er=[];let ok=0;
- for(const [u,f] of RS){const h=new URL(u).hostname,ac=new AbortController(),t=setTimeout(()=>ac.abort(),10000);
-  try{const r=await fetch(u,{cache:'no-store',signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);const x=f(await r.json());if(!x||!Object.keys(x.v).length)throw new Error('ساختار ناشناخته');
-   RT={t:Date.now(),u:x.u||Date.now(),v:x.v};put('stock_rates_v3',RT);ok=1;if(manual)toast('نرخ ارز بروز شد');break}
-  catch(e){er.push(h+': '+(e.name==='AbortError'?'timeout':e.message));console.warn('rates',h,e)}finally{clearTimeout(t)}}
- if(!ok)RE='دریافت نرخ‌ها ناموفق بود ('+er.join(' | ')+')';
- RL=0;out();rw()}
-function bt(s){const L=s.items.map(i=>{const t=(s.bn?'*'+i.n+'*':i.n)+(i.p?' - '+(s.bp?'*'+i.p+'*':i.p):'');return s.f==='emoji'?ep(s.e||'📦')+t:s.f==='dash'?'- '+t:t});return hd(s.h,s.he)+'\n📅 '+pd()+'\n🕒 '+tm()+'\n\n'+L.join('\n')+(s.rt&&Object.keys(s.rt).length?'\n\n'+rb(s):'')}
+function rb(s){return CUR.filter(([c])=>s.rt[c]).map(([c,n,e])=>{const v=fp(String(Math.round(s.rt[c].s))),t=n+': '+(s.bp?'*'+v+'*':v)+' تومان';return s.f==='emoji'?e+' '+t:s.f==='dash'?'- '+t:t}).join('\\n')}
+function rw(){if(!$('rw'))return;$('rw').classList.toggle('ld',!!RL);$('rwt').innerHTML=CUR.map(([c,n,e])=>{const r=RT&&RT.v&&RT.v[c];return `<div class="rti"><div class="rtn">${e} ${n}</div><div class="rtp">${r?FA.format(r.s):'—'}<small> تومان</small></div><div class="rtc">${r&&r.b?'خرید: '+FA.format(r.b):'&nbsp;'}</div></div>`}).join('');$('rwu').textContent=RL?'در حال دریافت نرخ…':RT?'آخرین به‌روزرسانی: '+FD.format(new Date(RT.u||RT.t)):'هنوز نرخی دریافت نشده';$('rwe').textContent=RE?RE+(RT?' — آخرین نرخ معتبر نمایش داده می‌شود.':''):'';$('rwe').hidden=!RE;$('rwr').disabled=!!RL;$('rwr').textContent=RL?'در حال دریافت…':'↻ به‌روزرسانی'}
+const RS=[[RU,j=>{if(!j||typeof j.data!=='object'||!j.data)return;const v={};CUR.forEach(([c])=>{const i=j.data[c],sl=i&&rnum(i.sell);if(sl>0)v[c]={s:sl,b:rnum(i.buy)}});return{v,u:Date.parse(j.timestamp)}}],['https://nerkhara.com/api/v1/latest.json',j=>{if(!j||!Array.isArray(j.items))return;const v={};let u=0;CUR.forEach(([c])=>{const i=j.items.find(x=>x&&x.id===c);if(i&&i.unit==='IRT'&&rnum(i.price)>0){v[c]={s:rnum(i.price),b:0};const t=Date.parse(i.updated_utc+'Z');if(t>u)u=t}});return{v,u}}]];
+async function getRates(manual=false){if(RL)return;RL=1;RE='';rw();const er=[];let ok=0;for(const [u,f] of RS){const h=new URL(u).hostname,ac=new AbortController(),t=setTimeout(()=>ac.abort(),10000);try{const r=await fetch(u,{cache:'no-store',signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);const x=f(await r.json());if(!x||!Object.keys(x.v).length)throw new Error('ساختار ناشناخته');RT={t:Date.now(),u:x.u||Date.now(),v:Object.fromEntries(CUR.filter(([c])=>x.v[c]).map(([c])=>[c,x.v[c]]))};put('stock_rates_v3',RT);ok=1;if(manual)toast('نرخ دلار و درهم به‌روز شد');break}catch(e){er.push(h+': '+(e.name==='AbortError'?'timeout':e.message))}finally{clearTimeout(t)}}if(!ok)RE='دریافت نرخ‌ها ناموفق بود ('+er.join(' | ')+')';RL=0;out();rw()}
+
 async function cpy(t){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}}
 function out(){$('out').textContent=sel.length?bt(snap(1)):'';$('tk').textContent=tm()+' ✓✓';
- document.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('a',b.dataset.h===H));document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('a',b.dataset.f===F));document.querySelectorAll('[data-bd]').forEach(b=>b.classList.toggle('a',!!(b.dataset.bd==='n'?BN:BP)));document.querySelectorAll('[data-rt]').forEach(b=>b.classList.toggle('a',!!RON))}
+ document.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('a',b.dataset.h===H));document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('a',b.dataset.f===F));document.querySelectorAll('[data-bd]').forEach(b=>b.classList.toggle('a',!!(b.dataset.bd==='n'?BN:BP)));document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('a',b.dataset.lang===LANG));document.querySelectorAll('[data-rt]').forEach(b=>b.classList.toggle('a',!!RON))}
+document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{RON=RON?0:1;put('stock_rates_on_v1',RON);if(RON&&(!RT||Date.now()-RT.t>600000))getRates(true);out()});$('rwr').onclick=()=>getRates(true);
 document.querySelectorAll('[data-bd]').forEach(b=>b.onclick=()=>{if(b.dataset.bd==='n')BN=BN?0:1;else BP=BP?0:1;sbd();out()});
-const flt=()=>{const q=$('q').value.trim().toLowerCase();return data.filter(p=>(!q||fn(p).toLowerCase().includes(q))&&(!BF||db(p)===BF))};
+const flt=()=>{const q=$('q').value.trim().toLowerCase();return data.filter(p=>(!q||[fn(p),nt(p.type),nt(p.brandFa)].join(' ').toLowerCase().includes(q))&&(!BF||db(p)===BF))};
 function render(){
  const r=flt();$('tc').textContent=data.length+' کالا';
- $('pl').innerHTML=r.length?r.map(p=>`<div class="it${sel.includes(p.id)?' on':''}" data-id="${p.id}" tabindex="0" role="button"><span class="ck">✓</span><div class="nm"><i>${esc(db(p)||'—')}</i>${esc(cn(p.name,db(p)))}</div><button class="ib" data-a="e" data-id="${p.id}" aria-label="ویرایش">ویرایش</button><button class="ib" data-a="x" data-id="${p.id}" aria-label="حذف">حذف</button></div>`).join(''):'<div class="emp">موردی پیدا نشد.</div>';
+ $('pl').innerHTML=r.length?r.map(p=>`<div class="it${sel.includes(p.id)?' on':''}" data-id="${p.id}" tabindex="0" role="button"><span class="ck">✓</span><div class="nm"><i>${esc(db(p)||'—')}</i>${esc(cn(p.name,db(p)))}${p.type?`<small style="display:block;direction:rtl;text-align:right;color:var(--mu);font-weight:500;letter-spacing:0">${esc(p.type)}</small>`:''}</div><button class="ib" data-a="e" data-id="${p.id}" aria-label="ویرایش">ویرایش</button><button class="ib" data-a="x" data-id="${p.id}" aria-label="حذف">حذف</button></div>`).join(''):'<div class="emp">موردی پیدا نشد.</div>';
  const a=chosen(),mp=a.filter(p=>!fp(pr.get(p.id)||'')).length;
  $('sc').textContent=a.length+' کالا'+(a.length&&mp?' · '+mp+' بدون قیمت':'');
- $('sl').innerHTML=a.length?a.map((p,i)=>`<div class="sr"><div class="nm">${esc(fn(p))}</div><input type="text" inputmode="numeric" enterkeyhint="next" placeholder="قیمت" data-a="p" data-id="${p.id}" value="${esc(fp(pr.get(p.id)||''))}"><div class="ar"><button class="ib" data-a="u" data-id="${p.id}" ${i?'':'disabled'}>↑</button><button class="ib" data-a="n" data-id="${p.id}" ${i<a.length-1?'':'disabled'}>↓</button><button class="ib" data-a="r" data-id="${p.id}">×</button></div></div>`).join(''):'<div class="emp">هنوز کالایی انتخاب نشده.<br>از بانک کالاها لمس کن.</div>';
+ $('sl').innerHTML=a.length?a.map((p,i)=>`<div class="sr"><div class="nm">${esc(displayName(fn(p),p.type,p.brandFa))}</div><input type="text" inputmode="numeric" enterkeyhint="next" placeholder="قیمت" data-a="p" data-id="${p.id}" value="${esc(fp(pr.get(p.id)||''))}"><div class="ar"><button class="ib" data-a="u" data-id="${p.id}" ${i?'':'disabled'}>↑</button><button class="ib" data-a="n" data-id="${p.id}" ${i<a.length-1?'':'disabled'}>↓</button><button class="ib" data-a="r" data-id="${p.id}">×</button></div></div>`).join(''):'<div class="emp">هنوز کالایی انتخاب نشده.<br>از بانک کالاها لمس کن.</div>';
  $('fab').hidden=!a.length;$('fab').textContent='کپی با قیمت · '+a.length+' کالا';$('tb2').textContent=a.length?'انتخاب‌شده ('+a.length+')':'انتخاب‌شده';
  out();
 }
 function tog(id){const i=sel.indexOf(id);if(i>=0){sel.splice(i,1);pr.delete(id)}else{sel.push(id);pr.set(id,LP[fnById(id)]||'')}render()}
 function mv(id,d){const i=sel.indexOf(id),t=i+d;if(i<0||t<0||t>=sel.length)return;[sel[i],sel[t]]=[sel[t],sel[i]];render()}
 $('pl').onclick=async e=>{const b=e.target.closest('button[data-a]'),r=e.target.closest('.it'),id=Number((b||r||{dataset:{}}).dataset.id);if(!id)return;
- if(b){if(b.dataset.a==='e'){eid=id;const p=data.find(x=>x.id===id);$('en').value=cn(p.name,db(p));$('eb').value=db(p);$('ebn').hidden=true;$('ebn').value='';$('em').classList.add('open')}
+ if(b){if(b.dataset.a==='e'){eid=id;const p=data.find(x=>x.id===id);$('en').value=cn(p.name,db(p));$('ekind').value=nt(p.type||'');$('ebfa').value=nt(p.brandFa||'');$('eb').value=db(p);$('ebn').hidden=true;$('ebn').value='';$('em').classList.add('open')}
   else if(await ask('این کالا از بانک حذف شود؟')){data=data.filter(x=>x.id!==id);sel=sel.filter(x=>x!==id);pr.delete(id);save();render();toast('حذف شد')}return}
  tog(id)};
 $('pl').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('it')){e.preventDefault();tog(Number(e.target.dataset.id))}};
@@ -259,20 +238,21 @@ $('sl').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;cons
 $('sl').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.dataset.a!=='p')return;e.preventDefault();const a=[...$('sl').querySelectorAll('input[data-a=p]')],n=a[a.indexOf(e.target)+1];if(n){n.focus();n.select()}else e.target.blur()});
 $('cl').onclick=async()=>{if(!sel.length)return toast('انتخابی وجود ندارد');if(await ask('همه‌ی کالاهای انتخاب‌شده خالی شود؟')){sel=[];pr.clear();render()}};
 $('cz').onclick=()=>{if(!sel.length)return toast('انتخابی وجود ندارد');sel.forEach(i=>pr.set(i,''));render();toast('قیمت‌ها پاک شد')};
-$('ad').onclick=()=>{const n=nt($('nn').value);let b=nb($('nb').value);if($('nb').value==='__new'){b=addBrand($('nbn').value);if(!b)return $('nbn').focus(),toast('نام برند را وارد کن')}
+$('ad').onclick=()=>{const n=nt($('nn').value),brandFa=nt($('nbfa').value);let b=nb($('nb').value);if($('nb').value==='__new'){b=addBrand($('nbn').value);if(!b)return $('nbn').focus(),toast('نام برند را وارد کن')}
  if(!n)return $('nn').focus(),toast('نام کالا را وارد کن');if(!b)return toast('برند را انتخاب کن');
  const c=cn(n,b),k=(b+' '+c).toLowerCase();if(!c)return toast('نام کالا را وارد کن');
  const nk=s=>s.toLowerCase().replace(/[\s\-_]/g,'');if(data.some(p=>nk(fn(p))===nk(k))){$('nn').classList.add('er');setTimeout(()=>$('nn').classList.remove('er'),1800);return toast('⚠️ این کالا تکراری است')}
- data.push({id:Date.now(),name:c,brand:b});save();$('nn').value='';$('nb').value=b;$('nbn').hidden=true;$('nbn').value='';$('nn').focus();render();toast('اضافه شد')};
+ data.push({id:Date.now(),name:c,brand:b,type:nt($('nkind').value),brandFa});save();$('nn').value='';$('nkind').value='';$('nbfa').value='';$('nb').value=b;$('nbn').hidden=true;$('nbn').value='';$('nn').focus();render();toast('اضافه شد')};
 $('ec').onclick=()=>$('em').classList.remove('open');
 $('es').onclick=()=>{let b=nb($('eb').value);if($('eb').value==='__new')b=addBrand($('ebn').value);const c=cn($('en').value,b);if(!c||!b)return toast('نام و برند لازم است');
  if(data.some(x=>x.id!==eid&&fn(x).toLowerCase()===(b+' '+c).toLowerCase()))return toast('⚠️ این کالا تکراری است');
- const p=data.find(x=>x.id===eid);p.name=c;p.brand=b;save();$('em').classList.remove('open');render();toast('ویرایش شد')};
+ const p=data.find(x=>x.id===eid);p.name=c;p.brand=b;p.type=nt($('ekind').value);p.brandFa=nt($('ebfa').value);save();$('em').classList.remove('open');render();toast('ویرایش شد')};
 $('em').onclick=e=>{if(e.target.id==='em')$('em').classList.remove('open')};
 $('q').addEventListener('input',render);
 $('bc').onclick=e=>{const b=e.target.closest('button');if(!b)return;BF=b.dataset.b;chips();render()};
 function chips(){$('bc').innerHTML=['',...BR].map(b=>`<button class="${b===BF?'a':''}" data-b="${esc(b)}">${b?esc(b):'همه'}</button>`).join('')}
 document.querySelectorAll('[data-h],[data-f]').forEach(b=>b.onclick=()=>{if(b.dataset.h)H=b.dataset.h;else F=b.dataset.f;out()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem('stock_output_lang_v1',LANG)}catch(e){}out()});
 function renderEmoji(){const m=(arr,cur)=>'<option value="none"'+(cur==='none'?' selected':'')+'>بدون ایموجی</option>'+arr.map(x=>`<option value="${x}"${x===cur?' selected':''}>${x}</option>`).join('');$('ep1').innerHTML=m(EL,LE);$('ep2').innerHTML=m(EH,HE)}
 $('ep1').onchange=e=>{LE=e.target.value;sve();out()};$('ep2').onchange=e=>{HE=e.target.value;sve();out()};
 function renderTpl(){$('tpl').innerHTML=TP.length?'<div class="svh">قالب‌ها</div>'+TP.map(t=>`<div class="svr"><div class="svi"><b>${esc(t.name)}</b><small>${t.names.length} کالا</small></div><button class="s" data-a="l" data-id="${t.id}">بارگذاری</button><button class="d s" data-a="d" data-id="${t.id}">×</button></div>`).join(''):''}
@@ -292,11 +272,7 @@ $('im').onclick=()=>$('if').click();
 $('if').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{const j=JSON.parse(await f.text()),d=Array.isArray(j)?j:j.data;if(!Array.isArray(d)||!d.every(p=>p&&p.id!==undefined&&p.name))throw 0;
  if(!await ask('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){e.target.value='';return}
- data=d.map(p=>{const b=db(p);return{...p,brand:b,name:cn(p.name,b)}});sel=[];pr.clear();save();render();toast('بازیابی شد')}catch(x){toast('فایل معتبر نیست')}e.target.value=''};
-document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{RON=RON?0:1;put('stock_rates_on_v1',RON);if(RON&&(!RT||Date.now()-RT.t>6e5))getRates(1);out()});
-$('rwr').onclick=()=>getRates(1);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!RT||Date.now()-RT.t>6e5))getRates()});
-rw();getRates();setInterval(getRates,6e5);
+ data=d.map(p=>{const b=db(p);return{...p,brand:b,name:cn(p.name,b),type:nt(p.type||''),brandFa:nt(p.brandFa||'')}});sel=[];pr.clear();save();render();toast('بازیابی شد')}catch(x){toast('فایل معتبر نیست')}e.target.value=''};
 const tick=()=>{out();$('dt').textContent=pd()};setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});addEventListener('focus',tick);
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.body.dataset.t=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('a',x===b));window.scrollTo({top:0})};
 const eff=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
@@ -307,7 +283,7 @@ $('nb').onchange=()=>{const n=$('nb').value==='__new';$('nbn').hidden=!n;if(n)$(
 $('eb').onchange=()=>{const n=$('eb').value==='__new';$('ebn').hidden=!n;if(n)$('ebn').focus()};
 function fillBrands(){const o=BR.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join(''),N='<option value="__new">＋ برند جدید…</option>',v=[$('nb').value,$('eb').value];
  $('nb').innerHTML='<option value="">برند</option>'+o+N;$('eb').innerHTML=o+N;$('nb').value=v[0];$('eb').value=v[1];chips()}
-fillBrands();$('dt').textContent=pd();renderSaved();renderEmoji();renderTpl();render();
+fillBrands();$('dt').textContent=pd();renderSaved();renderEmoji();renderTpl();render();rw();getRates();setInterval(()=>getRates(),600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!RT||Date.now()-RT.t>600000))getRates()});
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
