@@ -86,6 +86,13 @@ details{margin-bottom:6px}summary{cursor:pointer;color:var(--mu);font-size:12.5p
 .md h3{margin:0}.md p{margin:0;color:var(--mu)}
 .mact{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 #ap{width:100%;margin-bottom:8px}
+
+.rate-panel{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:10px;padding:9px 12px;background:var(--sf2);border:1px solid var(--ln);border-radius:10px;font-size:12.5px}
+.rate-item{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.rate-item b{font-size:14px;color:var(--ac);direction:ltr}
+.rate-meta{color:var(--mu);font-size:11px}
+.rate-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#16a34a}
+.rate-dot.err{background:var(--dg)}
 @media(max-width:980px){
 .grid{grid-template-columns:1fr}
 .card[data-p]{display:none}.card.o{position:static}
@@ -107,7 +114,13 @@ body[data-t=bank] .card[data-p=bank],body[data-t=sel] .card[data-p=sel],body[dat
 <body data-t="bank">
 <div class="wrap">
 <header>
- <div><h1>لیست موجودی</h1><div class="sub">کالا را انتخاب کن، قیمت بزن، پیام آماده را کپی کن · <span id="dt"></span></div></div>
+ <div><h1>لیست موجودی</h1><div class="sub">کالا را انتخاب کن، قیمت بزن، پیام آماده را کپی کن · <span id="dt"></span></div>
+  <div class="rate-panel" id="ratePanel" aria-live="polite">
+   <span class="rate-item">💵 دلار: <b id="usdRate">—</b> تومان</span>
+   <span class="rate-item">🇦🇪 درهم: <b id="aedRate">—</b> تومان</span>
+   <span class="rate-meta"><span class="rate-dot" id="rateDot"></span> <span id="rateStatus">در حال دریافت نرخ…</span></span>
+  </div>
+ </div>
  <div class="hb"><button class="g s" id="th"></button><button class="g s" id="ex">پشتیبان‌گیری</button><button class="g s" id="im">بازیابی</button><input id="if" type="file" accept=".json" hidden></div>
 </header>
 
@@ -262,6 +275,28 @@ $('if').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{const j=JSON.parse(await f.text()),d=Array.isArray(j)?j:j.data;if(!Array.isArray(d)||!d.every(p=>p&&p.id!==undefined&&p.name))throw 0;
  if(!await ask('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){e.target.value='';return}
  data=d.map(p=>{const b=db(p);return{...p,brand:b,name:cn(p.name,b),type:nt(p.type||''),brandFa:nt(p.brandFa||'')}});sel=[];pr.clear();PA=null;save();render();toast('بازیابی شد')}catch(x){toast('فایل معتبر نیست')}e.target.value=''};
+
+const RATE_URL='https://currency-rate-proxy.niksirat-ehsan.workers.dev/';
+const fmtRate=v=>Number(v).toLocaleString('en-US');
+async function updateRates(){
+ const status=$('rateStatus'),dot=$('rateDot');
+ try{
+  const response=await fetch(RATE_URL,{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const result=await response.json();
+  if(!result.success||!Number.isFinite(Number(result.usd))||!Number.isFinite(Number(result.aed)))throw new Error(result.error||'داده نامعتبر است');
+  $('usdRate').textContent=fmtRate(result.usd);
+  $('aedRate').textContent=fmtRate(result.aed);
+  status.textContent='آخرین نرخ: '+(result.time||'—');
+  dot.classList.remove('err');
+ }catch(error){
+  status.textContent='خطا در دریافت نرخ';
+  dot.classList.add('err');
+ }
+}
+updateRates();
+setInterval(updateRates,300000);
+
 const tick=()=>{out();$('dt').textContent=pd()};setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});addEventListener('focus',tick);
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.body.dataset.t=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('a',x===b));window.scrollTo({top:0})};
 const eff=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
