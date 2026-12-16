@@ -49,7 +49,15 @@ input:focus,select:focus{border-color:var(--ac);outline:0}
 .ib{width:32px;min-height:32px;padding:0;background:transparent;color:var(--mu);font-size:15px}
 .ib:hover{background:var(--sf2);opacity:1}
 .it .ib{width:auto;min-height:30px;padding:2px 9px;font-size:12px}
-.it .ib[data-a=x]{color:var(--dg)}
+ .it .ib[data-a=x]{color:var(--dg)}
+/* چیدمان اصلاح‌شده بانک کالا: دکمه‌ها چپ، نام کالا راست */
+.it{direction:ltr;gap:6px}
+.it .ib[data-a="x"]{order:0}
+.it .ib[data-a="e"]{order:1}
+.it .nm{order:2;direction:ltr;text-align:left}
+.it .ck{order:3}
+.it .ib{flex:none;width:auto;min-width:27px;height:27px;min-height:27px;padding:0 5px;font-size:10px;border-radius:7px;white-space:nowrap}
+
 .tools{display:flex;gap:6px;margin-top:10px}.tools button{flex:1}
 .add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 120px auto;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--ln)}
 .sr{display:grid;grid-template-columns:1fr 96px auto;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
@@ -105,9 +113,92 @@ body[data-t=bank] .card[data-p=bank],body[data-t=sel] .card[data-p=sel],body[dat
 .list{max-height:360px}.add{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Premium button & control theme ---------- */
+:root{
+ --bg:#f3f5f8;--sf:#ffffff;--sf2:#edf1f5;--ink:#202a38;--mu:#778292;
+ --ln:#dfe5ec;--ac:#315b68;--ac2:#e3edf0;--on:#ffffff;--dg:#b65b55;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  --bg:#101820;--sf:#18232d;--sf2:#202e39;--ink:#e8eef2;--mu:#9baab5;
+  --ln:#2b3b47;--ac:#80aeb5;--ac2:#263d45;--on:#102027;--dg:#e08a80;
+ }
+}
+:root[data-theme="dark"]{
+ --bg:#101820;--sf:#18232d;--sf2:#202e39;--ink:#e8eef2;--mu:#9baab5;
+ --ln:#2b3b47;--ac:#80aeb5;--ac2:#263d45;--on:#102027;--dg:#e08a80;
+}
+body{background:var(--bg)}
+.card{border-radius:17px;box-shadow:0 5px 22px rgba(27,43,56,.045),0 0 0 1px var(--ln)}
+.ch{padding-top:18px}
+button{
+ border-radius:10px;padding:9px 15px;min-height:42px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 92%,white),var(--ac));
+ color:var(--on);font-weight:700;letter-spacing:-.01em;
+ box-shadow:0 2px 5px rgba(25,49,60,.12);
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease,background .16s ease;
+}
+button:hover{opacity:1;filter:brightness(1.045);box-shadow:0 4px 10px rgba(25,49,60,.13)}
+button:active{transform:translateY(1px) scale(.985);box-shadow:none}
+button:disabled{opacity:.38;box-shadow:none}
+button.g{
+ background:var(--sf2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ln);
+}
+button.g:hover{background:var(--ac2);color:var(--ac);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 25%,var(--ln))}
+button.d{background:transparent;color:var(--dg);box-shadow:none}
+button.d:hover{background:color-mix(in srgb,var(--dg) 9%,transparent);box-shadow:none}
+button.s{border-radius:9px}
+.hb button{box-shadow:none}
+.badge{border-radius:8px;background:var(--ac2);color:var(--ac)}
+input[type=text],select{
+ background:var(--sf2);border:1px solid var(--ln);border-radius:10px;
+ transition:border-color .15s,box-shadow .15s,background .15s;
+}
+input:focus,select:focus{
+ border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 13%,transparent);
+}
+#q{background:var(--sf);border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln))}
+#q:focus{background:var(--sf)}
+#q::placeholder{color:var(--mu);opacity:1}
+.chips button{
+ background:var(--sf2);color:var(--mu);border:1px solid var(--ln);
+ border-radius:9px;box-shadow:none;
+}
+.chips button.a{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 2px 6px rgba(25,49,60,.14)}
+.it{transition:background .15s,box-shadow .15s}
+.it:hover{background:var(--sf2)}
+.it.on{background:var(--ac2);box-shadow:inset 3px 0 0 var(--ac)}
+.it.on .ck{background:var(--ac);border-color:var(--ac);color:#fff}
+.nm i{color:var(--ac)}
+.ib{border-radius:8px;box-shadow:none}
+.ib:hover{background:var(--ac2);color:var(--ac)}
+.it .ib[data-a=x]{color:var(--dg)}
+.sg{background:var(--sf2);border:1px solid var(--ln);border-radius:11px;padding:4px}
+.sg button{border-radius:8px;box-shadow:none}
+.sg button.a{background:var(--sf);color:var(--ac);box-shadow:0 1px 4px rgba(20,35,45,.10);font-weight:800}
+#ap{border-radius:11px;min-height:46px}
+.acts button{min-height:42px}
+.chat{background:var(--sf2);border:1px solid var(--ln)}
+.bub{box-shadow:inset 0 0 0 1px rgba(0,0,0,.035)}
+.rate-panel{background:var(--sf);border-color:var(--ln);border-radius:12px;box-shadow:0 3px 12px rgba(27,43,56,.04)}
+.rate-item b{color:var(--ac)}
+.tabs{border-top:1px solid var(--ln)}
+.tabs button{border-radius:10px;box-shadow:none}
+.tabs button.a{background:var(--ac2);color:var(--ac);font-weight:800}
+#fab{border-radius:13px;background:var(--ac);box-shadow:0 8px 22px rgba(30,60,70,.24)}
+.toast{border:1px solid var(--ln);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.md{border:1px solid var(--ln);box-shadow:0 18px 55px rgba(0,0,0,.18);border-radius:18px}
+:is(button,input,select,[tabindex]):focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 45%,transparent);outline-offset:2px}
+@media(max-width:980px){
+ .tabs{backdrop-filter:blur(16px);background:color-mix(in srgb,var(--sf) 91%,transparent)}
+ .tabs button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){button,.it,input,select{transition:none!important}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#3b5bdb">
+<meta name="theme-color" content="#315b68">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 </head>
@@ -271,10 +362,41 @@ $('svl').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)retu
  if(b.dataset.a==='l'){sel=[];pr.clear();PA=new Map();s.items.forEach(i=>{const p=data.find(x=>fn(x)===i.n);if(p){sel.push(p.id);pr.set(p.id,i.p);PA.set(p.id,i.p)}});F=s.f==='emoji'?'emoji':'plain';H=s.h==='instant'?'plain':s.h;if(s.bn!==undefined){BN=s.bn;BP=s.bp;sbd()}LE=s.e||LE;HE=s.he||'📦';sve();renderEmoji();render();toast('به لیست انتخاب‌شده منتقل شد')}};
 $('ex').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({version:1,date:new Date().toISOString(),data},null,2)],{type:'application/json'}));a.href=u;a.download='stock-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('پشتیبان دانلود شد')};
 $('im').onclick=()=>$('if').click();
-$('if').onchange=async e=>{const f=e.target.files[0];if(!f)return;
- try{const j=JSON.parse(await f.text()),d=Array.isArray(j)?j:j.data;if(!Array.isArray(d)||!d.every(p=>p&&p.id!==undefined&&p.name))throw 0;
- if(!await ask('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){e.target.value='';return}
- data=d.map(p=>{const b=db(p);return{...p,brand:b,name:cn(p.name,b),type:nt(p.type||''),brandFa:nt(p.brandFa||'')}});sel=[];pr.clear();PA=null;save();render();toast('بازیابی شد')}catch(x){toast('فایل معتبر نیست')}e.target.value=''};
+function extractBackupProducts(j){
+ if(Array.isArray(j))return j;
+ if(!j||typeof j!=='object')return null;
+ const keys=['data','products','items','stock','inventory',' کالاها','کالاها','list'];
+ for(const k of keys){
+  if(Array.isArray(j[k]))return j[k];
+  if(j[k]&&typeof j[k]==='object'){
+   for(const nested of ['data','products','items','list'])if(Array.isArray(j[k][nested]))return j[k][nested];
+  }
+ }
+ return null;
+}
+function normalizeBackupProduct(p,index){
+ if(!p||typeof p!=='object')return null;
+ const rawName=p.name??p.model??p.product??p.title??p.item;
+ const name=nt(rawName);
+ if(!name)return null;
+ const brand=nt(p.brand??p.brandEn??p.brand_en??'').toUpperCase();
+ const id=p.id!==undefined&&p.id!==null&&p.id!==''?p.id:(Date.now()+index);
+ return {...p,id,name,brand,type:nt(p.type??p.kind??p.category??''),brandFa:nt(p.brandFa??p.brand_fa??p.persianBrand??p.brandPersian??'')};
+}
+$('if').onchange=async e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ try{
+  const j=JSON.parse(await f.text());
+  const raw=extractBackupProducts(j);
+  if(!raw||!raw.length)throw new Error('no-products');
+  const restored=raw.map(normalizeBackupProduct);
+  if(restored.some(p=>!p))throw new Error('invalid-product');
+  if(!await ask('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){e.target.value='';return}
+  data=restored.map(p=>{const b=nb(p.brand)||db(p);return{...p,brand:b,name:cn(p.name,b),type:nt(p.type||''),brandFa:nt(p.brandFa||'')}});
+  sel=[];pr.clear();PA=null;save();render();toast('بازیابی شد · '+data.length+' کالا');
+ }catch(x){toast('فایل پشتیبان قابل شناسایی نیست یا ساختار آن ناقص است')}
+ e.target.value='';
+};
 
 const RATE_URL='https://currency-rate-proxy.niksirat-ehsan.workers.dev/';
 const fmtRate=v=>Number(v).toLocaleString('en-US');
