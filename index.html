@@ -197,23 +197,22 @@ const chosen=()=>sel.map(i=>data.find(p=>p.id===i)).filter(Boolean);
 const snap=w=>({f:F,h:H,e:LE,he:HE,bn:BN,bp:BP,lang:LANG,items:chosen().map(p=>({n:fn(p),type:nt(p.type||''),brandFa:nt(p.brandFa||''),p:w&&PA?fp(PA.get(p.id)||''):''}))});
 function bt(s){const L=s.items.map(i=>{const name=displayName(i.n,i.type,i.brandFa),nm=s.bn?'*'+name+'*':name,price=i.p?(s.bp?'*('+i.p+')*':'('+i.p+')'):'';const first=s.f==='emoji'?ep(s.e||'📦')+nm:nm;if(!price)return first;return s.lang==='fa'?first+'\n   '+price:first+' '+price}).join('\n');if(s.h==='plain')return L;return hd(s.h,s.he)+'\n📅 '+pd()+'\n🕒 '+tm()+'\n\n'+L}
 async function cpy(t){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}}
-function out(){$('out').textContent=sel.length?bt(snap(1)):'';$('tk').textContent=tm()+' ✓✓';
+function out(){$('out').textContent=sel.length?bt(snap(1)):'';$('ap').textContent=PA?'پاک کردن قیمت‌ها از پیام':'درج قیمت‌ها در پیام';$('ap').classList.toggle('a',!!PA);$('tk').textContent=tm()+' ✓✓';
  document.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('a',b.dataset.h===H));document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('a',b.dataset.f===F));document.querySelectorAll('[data-bd]').forEach(b=>b.classList.toggle('a',!!(b.dataset.bd==='n'?BN:BP)));document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('a',b.dataset.lang===LANG))}
 document.querySelectorAll('[data-bd]').forEach(b=>b.onclick=()=>{if(b.dataset.bd==='n')BN=BN?0:1;else BP=BP?0:1;sbd();out()});
 const applyPrices=()=>{PA=new Map(pr)};
-$('ap').onclick=()=>{if(!sel.length)return toast('ابتدا کالا انتخاب کن');applyPrices();out();toast('قیمت‌ها وارد پیام شد')};
+$('ap').onclick=()=>{if(!sel.length)return toast('ابتدا کالا انتخاب کن');if(PA){PA=null;out();toast('قیمت‌ها از پیام پاک شد')}else{applyPrices();out();toast('قیمت‌ها وارد پیام شد')}};
 const flt=()=>{const q=$('q').value.trim().toLowerCase();return data.filter(p=>(!q||[fn(p),nt(p.type),nt(p.brandFa)].join(' ').toLowerCase().includes(q))&&(!BF||db(p)===BF))};
 function render(){
  const r=flt();$('tc').textContent=data.length+' کالا';
  $('pl').innerHTML=r.length?r.map(p=>`<div class="it${sel.includes(p.id)?' on':''}" data-id="${p.id}" tabindex="0" role="button"><span class="ck">✓</span><div class="nm"><i>${esc(db(p)||'—')}</i>${esc(cn(p.name,db(p)))}${p.type?`<small style="display:block;direction:rtl;text-align:right;color:var(--mu);font-weight:500;letter-spacing:0">${esc(p.type)}</small>`:''}</div><button class="ib" data-a="e" data-id="${p.id}" aria-label="ویرایش">ویرایش</button><button class="ib" data-a="x" data-id="${p.id}" aria-label="حذف">حذف</button></div>`).join(''):'<div class="emp">موردی پیدا نشد.</div>';
  const a=chosen(),mp=a.filter(p=>!fp(pr.get(p.id)||'')).length;
  $('sc').textContent=a.length+' کالا'+(a.length&&mp?' · '+mp+' بدون قیمت':'');
- $('sl').innerHTML=a.length?a.map((p,i)=>`<div class="sr"><div class="nm">${esc(displayName(fn(p),p.type,p.brandFa))}</div><input type="text" inputmode="numeric" enterkeyhint="next" placeholder="قیمت" data-a="p" data-id="${p.id}" value="${esc(fp(pr.get(p.id)||''))}"><div class="ar"><button class="ib" data-a="u" data-id="${p.id}" ${i?'':'disabled'}>↑</button><button class="ib" data-a="n" data-id="${p.id}" ${i<a.length-1?'':'disabled'}>↓</button><button class="ib" data-a="r" data-id="${p.id}">×</button></div></div>`).join(''):'<div class="emp">هنوز کالایی انتخاب نشده.<br>از بانک کالاها لمس کن.</div>';
+ $('sl').innerHTML=a.length?a.map(p=>`<div class="sr"><div class="nm">${esc(displayName(fn(p),p.type,p.brandFa))}</div><input type="text" inputmode="numeric" enterkeyhint="next" placeholder="قیمت" data-a="p" data-id="${p.id}" value="${esc(fp(pr.get(p.id)||''))}"><div class="ar"><button class="ib" data-a="r" data-id="${p.id}">×</button></div></div>`).join(''):'<div class="emp">هنوز کالایی انتخاب نشده.<br>از بانک کالاها لمس کن.</div>';
  $('fab').hidden=!a.length;$('fab').textContent='کپی با قیمت · '+a.length+' کالا';$('tb2').textContent=a.length?'انتخاب‌شده ('+a.length+')':'انتخاب‌شده';
  out();
 }
 function tog(id){const i=sel.indexOf(id);if(i>=0){sel.splice(i,1);pr.delete(id)}else{sel.push(id);pr.set(id,LP[fnById(id)]||'')}render()}
-function mv(id,d){const i=sel.indexOf(id),t=i+d;if(i<0||t<0||t>=sel.length)return;[sel[i],sel[t]]=[sel[t],sel[i]];render()}
 $('pl').onclick=async e=>{const b=e.target.closest('button[data-a]'),r=e.target.closest('.it'),id=Number((b||r||{dataset:{}}).dataset.id);if(!id)return;
  if(b){if(b.dataset.a==='e'){eid=id;const p=data.find(x=>x.id===id);$('en').value=cn(p.name,db(p));$('ekind').value=nt(p.type||'');$('ebfa').value=nt(p.brandFa||'');$('eb').value=db(p);$('ebn').hidden=true;$('ebn').value='';$('em').classList.add('open')}
   else if(await ask('این کالا از بانک حذف شود؟')){data=data.filter(x=>x.id!==id);sel=sel.filter(x=>x!==id);pr.delete(id);save();render();toast('حذف شد')}return}
@@ -224,7 +223,7 @@ $('sn').onclick=()=>{const ids=flt().map(p=>p.id);sel=sel.filter(i=>{if(ids.incl
 $('sl').oninput=e=>{if(e.target.dataset.a==='p'){const id=Number(e.target.dataset.id);pr.set(id,ld(e.target.value));lps(id,fp(e.target.value))}};
 $('sl').addEventListener('focusout',e=>{if(e.target.dataset.a==='p'){const id=Number(e.target.dataset.id),v=fp(e.target.value);pr.set(id,v);lps(id,v);e.target.value=v}});
 $('sl').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=Number(b.dataset.id),a=b.dataset.a;
- if(a==='u')mv(id,-1);if(a==='n')mv(id,1);if(a==='r'){sel=sel.filter(x=>x!==id);pr.delete(id);render()}};
+ if(a==='r'){sel=sel.filter(x=>x!==id);pr.delete(id);render()}};
 $('sl').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.dataset.a!=='p')return;e.preventDefault();const a=[...$('sl').querySelectorAll('input[data-a=p]')],n=a[a.indexOf(e.target)+1];if(n){n.focus();n.select()}else e.target.blur()});
 $('cl').onclick=async()=>{if(!sel.length)return toast('انتخابی وجود ندارد');if(await ask('همه‌ی کالاهای انتخاب‌شده خالی شود؟')){sel=[];pr.clear();PA=null;render()}};
 $('cz').onclick=()=>{if(!sel.length)return toast('انتخابی وجود ندارد');sel.forEach(i=>pr.set(i,''));PA=null;render();toast('قیمت‌ها پاک شد')};
