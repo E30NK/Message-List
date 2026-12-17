@@ -993,7 +993,7 @@ $('pl').onclick=async e=>{
    $('em').classList.add('open');
   }else if(await ask('این کالا از بانک حذف شود؟')){
    data=data.filter(x=>x.id!==id);
-   sel=sel.filter(x=>x.id!==id);
+   sel=sel.filter(x=>x!==id);
    pr.delete(id);
    save();
    render();
@@ -1509,9 +1509,9 @@ function fillBrands(){
 
 /* راه‌اندازی اولیه */
 fillBrands();
+renderEmoji();
 $('dt').textContent=pd();
 renderSaved();
-renderEmoji();
 renderTpl();
 render();
 tIc();
