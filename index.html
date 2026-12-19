@@ -846,11 +846,11 @@ function bt(s){
   const price=i.p?(s.bp?'*('+i.p+')*':'('+i.p+')'):'';
   const first=s.f==='emoji'?ep(s.e||'📦')+nm:nm;
   if(!price)return first;
-  return s.lang==='fa'?first+'\n   '+price:first+' '+price;
+  return s.lang==='fa'?first+'\n\u200E'+price:first+' '+price;
  }).join('\n');
 
- if(s.h==='plain')return L;
- return hd(s.h,s.he)+'\n📅 '+pd()+'\n🕒 '+tm()+'\n\n'+L;
+ const message=s.h==='plain'?L:hd(s.h,s.he)+'\n📅 '+pd()+'\n🕒 '+tm()+'\n\n'+L;
+ return LANG==='fa'?message.split('\n').map(line=>'\u202B'+line+'\u202C').join('\n'):message;
 }
 
 async function cpy(t){
@@ -946,7 +946,7 @@ function render(){
 
  $('sl').innerHTML=a.length?a.map(p=>`
   <div class="sr">
-   <div class="nm">${esc(displayName(fn(p),p.type,p.brandFa))}</div>
+   <div class="nm" style="${LANG==='fa'?'direction:rtl;text-align:right;':''}">${esc(displayName(fn(p),p.type,p.brandFa))}</div>
    <input type="text" inputmode="numeric" enterkeyhint="next"
     placeholder="قیمت" data-a="p" data-id="${p.id}"
     value="${esc(fp(pr.get(p.id)||''))}">
@@ -1427,7 +1427,8 @@ setInterval(updateRates,300000);
 /* تاریخ و ساعت */
 const tick=()=>{
  out();
- $('dt').textContent=pd();
+ const dateEl=$('dt');
+ if(dateEl)dateEl.textContent=pd();
 };
 
 setInterval(tick,30000);
@@ -1510,7 +1511,8 @@ function fillBrands(){
 /* راه‌اندازی اولیه */
 fillBrands();
 renderEmoji();
-$('dt').textContent=pd();
+const dateEl=$('dt');
+ if(dateEl)dateEl.textContent=pd();
 renderSaved();
 renderTpl();
 render();
